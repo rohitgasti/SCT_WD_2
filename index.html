@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #e7e164;
+        color: black;
+        text-align: center;
+    }
+    .box {
+        background: rgba(204, 204, 204, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        max-width: 400px;
+        margin: 50px auto;
+    }
+    .calculator {
+        display: grid;
+        grid-template-columns: repeat(4, 80px);
+        gap: 10px;
+        justify-content: center;
+    }
+    .calculator input {
+        grid-column: span 4;
+        padding: 15px;
+        font-size: 20px;
+        text-align: right;
+        border: none;
+        border-radius: 5px;
+        background: #fff;
+        color: black;
+    }
+    .calculator button {
+        padding: 20px;
+        font-size: 18px;
+        background: #444;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+    }
+    .calculator button:hover {
+        background: #777;
+    }
+    .calculator button.clear {
+        background: red;
+    }
+    .calculator button.clear:hover {
+        background: darkred;
+    }
+    .calculator button.equal {
+        background: green;
+        font-size: 22px;
+        padding: 25px;
+        grid-column: span 4;
+    }
+    .calculator button.equal:hover {
+        background: darkgreen;
+    }
+    .calculator button.operator {
+        background: yellow;
+        color: black;
+    }
+    .calculator button.operator:hover {
+        background: gold;
+    }
+    .calculator button.backspace {
+        background: red;
+    }
+    .calculator button.backspace:hover {
+        background: darkred;
+    }
+</style>
+</head>
+<body>
+
+<h1>Calculator</h1>
+<div class="box">
+    <div class="calculator">
+        <input type="text" id="calc-display" readonly>
+        <button class="clear" onclick="clearCalc()">C</button>
+        <button onclick="appendValue('(')">(</button>
+        <button onclick="appendValue(')')">)</button>
+        <button class="backspace" onclick="backspace()">⌫</button>
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">/</button>
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">-</button>
+        <button onclick="appendValue('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let calcDisplay = document.getElementById("calc-display");
+    function appendValue(val) {
+        calcDisplay.value += val;
+    }
+    function clearCalc() {
+        calcDisplay.value = "";
+    }
+    function backspace() {
+        calcDisplay.value = calcDisplay.value.slice(0, -1);
+    }
+    function calculate() {
+        try {
+            calcDisplay.value = eval(calcDisplay.value);
+        } catch {
+            calcDisplay.value = "Error";
+        }
+    }
+    document.addEventListener("keydown", function(e) {
+        if (!isNaN(e.key) || ['+', '-', '*', '/', '.', '(', ')'].includes(e.key)) {
+            appendValue(e.key);
+        } else if (e.key === "Enter") {
+            calculate();
+        } else if (e.key === "Backspace") {
+            backspace();
+        }
+    });
+</script>
+
+</body>
+</html>
